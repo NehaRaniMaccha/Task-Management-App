@@ -1,0 +1,32 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Maccha Venkata Neha Rani",
+      "email": "neharanimaccha@gmail.com",
+      "password": "$2b$10$PMNx.WqBcfTa81OchU4QJuABpsdWhMqz1PhV5MMeerHeAT4v/4SxS"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "userId": 1,
+      "title": "Task Management App",
+      "description": "Build and test the task management app.",
+      "priority": "High",
+      "dueDate": "2026-09-15",
+      "completed": true
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "title": "Web Page Application",
+      "description": "To login and register.",
+      "priority": "Medium",
+      "dueDate": "2026-10-10",
+      "completed": false
+    }
+  ],
+  "nextUserId": 2,
+  "nextTaskId": 3
+}

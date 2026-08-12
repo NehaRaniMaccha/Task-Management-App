@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Management App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Authentication -->
+  <section id="authSection" class="auth-container">
+
+    <div class="auth-card">
+      <h1>Task Management App</h1>
+      <p>Login to manage your tasks</p>
+
+      <div id="authMessage"></div>
+
+      <!-- Login -->
+      <form id="loginForm">
+        <h2>Login</h2>
+
+        <label>Email
+          <input id="loginEmail" type="email" required placeholder="Enter your email">
+        </label>
+
+        <label>Password
+          <input id="loginPassword" type="password" required placeholder="Enter your password">
+        </label>
+
+        <button class="primary" type="submit">Login</button>
+      </form>
+
+      <hr>
+
+      <!-- Register -->
+      <form id="registerForm">
+        <h2>Create Account</h2>
+
+        <label>Name
+          <input id="registerName" required placeholder="Enter your name">
+        </label>
+
+        <label>Email
+          <input id="registerEmail" type="email" required placeholder="Enter your email">
+        </label>
+
+        <label>Password
+          <input id="registerPassword" type="password" required placeholder="Create a password">
+        </label>
+
+        <button class="primary" type="submit">Register</button>
+      </form>
+    </div>
+
+  </section>
+
+
+  <!-- Task Dashboard -->
+  <div id="appSection" class="hidden">
+
+    <header class="topbar">
+      <div>
+        <h1>Task Management App</h1>
+        <p>Organize your work and stay productive.</p>
+      </div>
+
+      <button id="logoutBtn" class="secondary">Logout</button>
+    </header>
+
+    <main class="container">
+
+      <section class="stats">
+        <div class="stat">
+          <span id="totalCount">0</span>
+          <small>Total Tasks</small>
+        </div>
+
+        <div class="stat">
+          <span id="pendingCount">0</span>
+          <small>Pending</small>
+        </div>
+
+        <div class="stat">
+          <span id="completedCount">0</span>
+          <small>Completed</small>
+        </div>
+      </section>
+
+
+      <section class="panel">
+
+        <div class="panel-title">
+          <h2 id="formTitle">Add New Task</h2>
+          <button id="cancelEdit" class="secondary hidden">
+            Cancel Edit
+          </button>
+        </div>
+
+        <form id="taskForm">
+
+          <input type="hidden" id="taskId">
+
+          <label>
+            Task Title
+            <input id="title" required placeholder="Enter task title">
+          </label>
+
+          <label>
+            Description
+            <textarea id="description" placeholder="Enter task description"></textarea>
+          </label>
+
+          <div class="grid">
+
+            <label>
+              Priority
+              <select id="priority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+              </select>
+            </label>
+
+            <label>
+              Due Date
+              <input id="dueDate" type="date">
+            </label>
+
+          </div>
+
+          <button class="primary" type="submit" id="submitBtn">
+            Add Task
+          </button>
+
+        </form>
+
+      </section>
+
+
+      <section class="panel">
+
+        <div class="panel-title">
+          <h2>Your Tasks</h2>
+
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+
+        </div>
+
+        <div id="taskList" class="task-list"></div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
